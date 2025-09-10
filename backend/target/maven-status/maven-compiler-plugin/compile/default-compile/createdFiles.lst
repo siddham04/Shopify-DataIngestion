@@ -1,0 +1,15 @@
+com\example\shopify\model\Order.class
+com\example\shopify\model\Product.class
+com\example\shopify\model\Store.class
+com\example\shopify\repository\StoreRepository.class
+com\example\shopify\model\User.class
+com\example\shopify\config\SecurityConfig.class
+com\example\shopify\model\LineItem.class
+com\example\shopify\ShopifyApplication.class
+com\example\shopify\security\ShopifyHmacValidator.class
+com\example\shopify\repository\OrderRepository.class
+com\example\shopify\service\ShopifyService.class
+com\example\shopify\controller\WebhookController.class
+com\example\shopify\controller\ShopifyController.class
+com\example\shopify\service\WebhookService.class
+com\example\shopify\model\DashboardStatsDTO.class
