@@ -1,19 +1,18 @@
 package com.example.shopify.repository;
 
+import com.example.shopify.model.ShopOrder;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
+public interface OrderRepository extends JpaRepository<ShopOrder, Long> {
 
-import com.example.shopify.model.Order;
+    long countByStore_Id(Long storeId);
 
-public interface OrderRepository extends JpaRepository<Order, Long> {
-    long countByStoreId(Long storeId);
-
-    @Query("SELECT SUM(o.totalPrice) FROM Order o WHERE o.store.id = :storeId")
+    @Query("SELECT SUM(o.totalPrice) FROM ShopOrder o WHERE o.store.id = :storeId")
     BigDecimal findTotalRevenueByStoreId(Long storeId);
 
-    List<Order> findByStoreIdAndCreatedAtBetween(Long storeId, ZonedDateTime start, ZonedDateTime end);
+    List<ShopOrder> findByStore_IdAndCreatedAtBetween(Long storeId, ZonedDateTime start, ZonedDateTime end);
 }

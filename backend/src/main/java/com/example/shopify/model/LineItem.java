@@ -1,54 +1,47 @@
 package com.example.shopify.model;
 
-import java.math.BigDecimal;
-
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "line_items")
 public class LineItem {
 
     @Id
-    private Long id;
+    private Long id; // Shopify line item ID
 
     private String title;
+    private Integer quantity;
+    private Double price;
+    private Long productId;
+    private Long variantId;
+    private String vendor;
 
-    private int quantity;
-
-    private BigDecimal price;
+    @ManyToOne
+    @JoinColumn(name = "order_id")
+    private ShopOrder order;
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public String getTitle() {
-        return title;
-    }
+    public Integer getQuantity() { return quantity; }
+    public void setQuantity(Integer quantity) { this.quantity = quantity; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public Double getPrice() { return price; }
+    public void setPrice(Double price) { this.price = price; }
 
-    public int getQuantity() {
-        return quantity;
-    }
+    public Long getProductId() { return productId; }
+    public void setProductId(Long productId) { this.productId = productId; }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
+    public Long getVariantId() { return variantId; }
+    public void setVariantId(Long variantId) { this.variantId = variantId; }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
+    public String getVendor() { return vendor; }
+    public void setVendor(String vendor) { this.vendor = vendor; }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
+    public ShopOrder getOrder() { return order; }
+    public void setOrder(ShopOrder order) { this.order = order; }
 }

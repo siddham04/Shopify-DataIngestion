@@ -19,4 +19,14 @@ public class ShopifyController {
     public String getProducts() {
         return shopifyService.fetchProducts();
     }
+
+    @GetMapping("/shopify/orders")
+    public String getOrders() {
+        return shopifyService.fetchOrders();
+    }
+
+    @GetMapping("/shopify/customers")
+    public String getCustomers() {
+        return shopifyService.fetchCustomers();
+    }
 }

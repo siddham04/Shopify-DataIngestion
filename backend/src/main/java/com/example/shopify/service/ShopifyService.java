@@ -12,9 +12,15 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class ShopifyService {
 
-    @Value("${shopify.api.url}")
-    private String shopifyUrl;
+    @Value("${shopify.api.products-url}")
+    private String productsUrl;
 
+    @Value("${shopify.api.orders-url}")
+    private String ordersUrl;
+
+    @Value("${shopify.api.customers-url}")
+    private String customersUrl;
+    
     @Value("${shopify.api.token}")
     private String accessToken;
 
@@ -32,7 +38,7 @@ public class ShopifyService {
         HttpEntity<String> entity = new HttpEntity<>(headers);
 
         ResponseEntity<String> response = restTemplate.exchange(
-                shopifyUrl,
+                productsUrl,
                 HttpMethod.GET,
                 entity,
                 String.class
@@ -40,4 +46,40 @@ public class ShopifyService {
 
         return response.getBody();
     }
+
+    public String fetchCustomers() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("X-Shopify-Access-Token", accessToken);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                customersUrl,
+                HttpMethod.GET,
+                entity,
+                String.class
+        );
+
+        return response.getBody();
+    }
+
+    public String fetchOrders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("X-Shopify-Access-Token", accessToken);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                ordersUrl,
+                HttpMethod.GET,
+                entity,
+                String.class
+        );
+
+        return response.getBody();
+    }
+
+
 }

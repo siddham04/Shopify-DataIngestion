@@ -12,7 +12,7 @@ import com.example.shopify.model.User;
 import com.example.shopify.service.UserService;
 
 @RestController
-@RequestMapping("/open")
+@RequestMapping("/auth")
 public class SignUp {
 
     @Autowired
